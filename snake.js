@@ -16,6 +16,7 @@ const rightButton = document.querySelector(
     ".cellphone-top-buttons-right-top"
 );
 const numberUnavailableAudio = new Audio("./src/nokia.mp3");
+numberUnavailableAudio.volume = 0.6;
 const hangUpAudio = new Audio("./src/hang_up.mp3");
 const phoneDisconnectedButton = document.querySelector(
     ".cellphone-top-buttons-left-bottom"
