@@ -1,0 +1,58 @@
+/* separated to keep in sync with MOBILE_QUERY in mobile.js */
+@media (max-width: 900px) {
+    html, body { height: auto; min-height: 100%; }
+    body { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; gap: 8px; padding: 56px 8px 16px; }
+
+    /* only the game screen is left of the phone */
+    .cellphone { zoom: 1; width: 100%; max-width: 512px; margin: 0 auto; border: 0; border-radius: 0; }
+    .cellphone-top { height: auto; border: 0; }
+    .cellphone-top-hear, .cellphone-top-buttons, .cellphone-bottom { display: none; }
+    .cellphone-top-screen { width: 100%; height: auto; border-width: 6px; border-radius: 8px; }
+    #snakegame { width: 100%; height: auto; aspect-ratio: 1; touch-action: none; }
+
+    /* stack order: actor, game, critic */
+    .nn-panel, .nn-control, .nn-control-pair {
+        position: relative;
+        top: auto; left: auto; right: auto;
+        transform: none;
+        flex-shrink: 0;
+    }
+    .nn-panel { display: block; height: 500px; }
+    .nn-panel.nn-left { height: 360px; }
+    .nn-panel.nn-left { height: 420px; }
+    .nn-control, .nn-control-pair { display: flex; }
+
+
+    .nn-control-pair .nn-control { padding: 0 8px; font-size: 11px; }
+    .nn-control-pair label { white-space: normal; }
+    .nn-control.nn-control-right, .nn-control.nn-control-left { padding: 0 8px; font-size: 11px; }
+
+    /* narrower agent table = drop the last column */
+    .agent-dropdown { max-width: calc(100vw - 80px); }
+    .agent-header, .agent-option { grid-template-columns: minmax(90px, 1fr) repeat(3, 44px); gap: 4px; }
+    .agent-header span:last-child, .agent-option span:last-child { display: none; }
+
+    /* order: agent picker, toggles, speed sliders, actor, game, critic */
+    body > * { grid-column: 1 / -1; }
+    .nn-control-variant { order: 1; }
+    .nn-control-left:not(.nn-control-variant) { order: 3; grid-column: 1; }
+    body > .nn-control.nn-control-right { order: 3; grid-column: 2; }
+    .nn-left { order: 4; }
+    .cellphone { order: 5; }
+    .nn-right { order: 6; }
+    .nn-control-pair { order: 2; }
+
+    /* scrolls away with the page */
+    .more-projects { position: absolute; }
+
+    /* half-width sliders= label and readout on top, slider underneath */
+    body > .nn-control:not(.nn-control-variant) {
+        flex-wrap: wrap;
+        align-content: center;
+        justify-content: space-between;
+        height: 52px;
+        gap: 4px;
+        padding: 0 10px;
+    }
+    body > .nn-control input[type="range"] { order: 1; flex-basis: 100%; }
+}

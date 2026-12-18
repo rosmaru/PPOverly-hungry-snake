@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-80 -90 360 404" style="color:#111827" role="img" aria-labelledby="title desc">
+  <title id="title">walrus typing on a keyboard</title>
+  <desc id="desc"> walrus</desc>
+  <defs>
+    <mask id="nose-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="158">
+      <rect width="200" height="158" fill="#fff"/>
+      <g fill="#000">
+        <!-- nostrils -->
+        <ellipse cx="90" cy="71" rx="4.5" ry="6" transform="rotate(12 90 71)"/>
+        <ellipse cx="110" cy="71" rx="4.5" ry="6" transform="rotate(-12 110 71)"/>
+
+        <!-- left wing: network (2-3-2), lowered 3 units -->
+        <g transform="translate(0 3)">
+          <path fill="none" stroke="#000" stroke-width="0.45"
+                d="M64 78 L70 76 M64 78 L70 80.5 M64 78 L70 85
+                   M64 83 L70 76 M64 83 L70 80.5 M64 83 L70 85
+                   M70 76 L76 78 M70 76 L76 83
+                   M70 80.5 L76 78 M70 80.5 L76 83
+                   M70 85 L76 78 M70 85 L76 83"/>
+          <circle cx="64" cy="78" r="1.2"/><circle cx="64" cy="83" r="1.2"/>
+          <circle cx="70" cy="76" r="1.2"/><circle cx="70" cy="80.5" r="1.2"/><circle cx="70" cy="85" r="1.2"/>
+          <circle cx="76" cy="78" r="1.2"/><circle cx="76" cy="83" r="1.2"/>
+        </g>
+
+        <!-- right wing: network (mirrored), lowered 3 units -->
+        <g transform="translate(0 3)">
+          <path fill="none" stroke="#000" stroke-width="0.45"
+                d="M136 78 L130 76 M136 78 L130 80.5 M136 78 L130 85
+                   M136 83 L130 76 M136 83 L130 80.5 M136 83 L130 85
+                   M130 76 L124 78 M130 76 L124 83
+                   M130 80.5 L124 78 M130 80.5 L124 83
+                   M130 85 L124 78 M130 85 L124 83"/>
+          <circle cx="136" cy="78" r="1.2"/><circle cx="136" cy="83" r="1.2"/>
+          <circle cx="130" cy="76" r="1.2"/><circle cx="130" cy="80.5" r="1.2"/><circle cx="130" cy="85" r="1.2"/>
+          <circle cx="124" cy="78" r="1.2"/><circle cx="124" cy="83" r="1.2"/>
+        </g>
+      </g>
+    </mask>
+  </defs>
+
+  <g fill="currentColor">
+    <!-- Solid band between the outer circle and the head, down to the shoulders -->
+	<path d="M-57.05 166.08
+			 A174.5 174.5 0 1 1 257.05 166.08
+			 L234 140
+			 L234 100
+			 C234 60 228 30 210 4
+			 C194 -20 160 -58 100 -58
+			 C40 -58 6 -20 -10 4
+			 C-28 30 -34 60 -34 100
+			 L-34 140 Z"/>
+
+    <!-- Left O (x: 8–64) -->
+    <path fill-rule="evenodd" d="M8 50 A28 28 0 1 1 64 50 A28 28 0 1 1 8 50 Z M25 50 A11 11 0 1 0 47 50 A11 11 0 1 0 25 50 Z"/>
+
+    <!-- Right O (x: 136–192) -->
+    <path transform="translate(40 0)" fill-rule="evenodd" d="M96 50 A28 28 0 1 1 152 50 A28 28 0 1 1 96 50 Z M113 50 A11 11 0 1 0 135 50 A11 11 0 1 0 113 50 Z"/>
+
+    <!-- Elongated tusks: transparent interior, outline only (tops hidden behind the nose) -->
+    <g fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round">
+      <path d="M58 94 C58 130 62 175 70 205 C73 217 76 226 79 233 C79.5 190 77 140 76.5 94 Z"/>
+      <path d="M142 94 C142 130 138 175 130 205 C127 217 124 226 121 233 C120.5 190 123 140 123.5 94 Z"/>
+    </g>
+
+    <!-- Croissant nose (x: 56–144, y: 55–100.5) -->
+    <g mask="url(#nose-cut)">
+      <path d="M58 100 L56 94
+               C56 88 59 82 63 75
+               C67 68 72 63 77 59
+               C80 56 84 55 90 55
+               L110 55
+               C116 55 120 56 123 59
+               C128 63 133 68 137 75
+               C141 82 144 88 144 94
+               L142 100
+               C136 99 130 97 124 95.5
+               L118 95
+               C112 99 110 100.5 104 100.5
+               H96
+               C90 100.5 88 99 82 95
+               L76 95.5
+               C70 97 64 99 58 100 Z"/>
+    </g>
+
+    <!-- Keyboard keys -->
+	<g transform="translate(100 256) scale(1.5) translate(-100 -256) rotate(180 100 273)">
+	  <rect x="55"    y="262" width="10" height="5"/>
+	  <rect x="68.2"  y="262" width="10" height="5"/>
+	  <rect x="81.4"  y="262" width="10" height="5"/>
+	  <rect x="94.6"  y="262" width="10" height="5"/>
+	  <rect x="107.8" y="262" width="10" height="5"/>
+	  <rect x="121"   y="262" width="10" height="5"/>
+	  <rect x="134.2" y="262" width="10" height="5"/>
+
+	  <!-- second row from the top after rotation, now centred on x=100 -->
+	  <rect x="62"    y="271" width="10" height="5"/>
+	  <rect x="75.2"  y="271" width="10" height="5"/>
+	  <rect x="88.4"  y="271" width="10" height="5"/>
+	  <rect x="101.6" y="271" width="10" height="5"/>
+	  <rect x="114.8" y="271" width="10" height="5"/>
+	  <rect x="128"   y="271" width="10" height="5"/>
+
+	  <!-- spacebar -->
+	  <rect x="70" y="280" width="60" height="5"/>
+	</g>
+  </g>
+
+  <!-- Tails: the outer circle continuing below the shoulders and curling inward -->
+  <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="square">
+    <path d="M-54.8 165 A172 172 0 0 0 -6.6 225"/>
+    <path d="M254.8 165 A172 172 0 0 1 206.6 225"/>
+  </g>
+
+  <!-- Keyboard outline -->
+  <rect x="48" y="256" width="104" height="34" rx="3" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"
+      transform="translate(100 256) scale(1.5) translate(-100 -256)"/>
+
+  <!-- Flippers: from the tail ends down to paws resting on the keyboard -->
+  <g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <!-- left flipper -->
+    <path d="M-4 224
+             C0 244 24 250 44 254
+             C50 256 62 258 68 255
+             C70 248 56 240 40 232
+             C28 227 18 226 8 225 Z"/>
+    <path d="M56 250 L57 255 M62 249 L63.5 254"/>
+
+    <!-- right flipper (mirrored) -->
+    <path d="M204 224
+             C200 244 176 250 156 254
+             C150 256 138 258 132 255
+             C130 248 144 240 160 232
+             C172 227 182 226 192 225 Z"/>
+    <path d="M144 250 L143 255 M138 249 L136.5 254"/>
+  </g>
+</svg>

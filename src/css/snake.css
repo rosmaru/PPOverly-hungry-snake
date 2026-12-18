@@ -1,0 +1,538 @@
+
+#snakegame {
+    display: block;
+    position: relative;
+
+    width: 500px;
+    height: 500px;
+
+    flex-shrink: 0;
+
+    background: black;
+}
+
+*{
+  margin: 0px;
+  padding: 0px;
+  box-sizing: border-box;
+  font-family: var(--font-family);
+  color: var(--white);
+}
+
+:root {
+    --width: 600px;
+    --phone-scale: 1;
+
+    --white: #f7fbff;
+    --black: rgb(17, 17, 17);
+
+    --font-family:'Atkinson Hyperlegible', 'Andalé Mono', sans-serif; 
+    --controls-height: 40px;
+    --controls-gap: 8px;
+    font-family:'Atkinson Hyperlegible', 'Andalé Mono', sans-serif;  /* Atkinson Hyperlegible best font ever*/
+    font-size: 0.85rem;
+    line-height: 1.3;
+    letter-spacing: -0.02rem;
+}
+
+/* phone shrinks on short windows */
+
+@media (max-height: 1080px) {
+    :root {
+        --phone-scale: 0.9;
+    }
+}
+
+@media (max-height: 980px) {
+    :root {
+        --phone-scale: 0.8;
+    }
+}
+
+@media (max-height: 900px) {
+    :root {
+        --phone-scale: 0.65;
+    }
+}
+
+@media (max-height: 750px) {
+    :root {
+        --phone-scale: 0.55;
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/* more projects button, top right                                    */
+/* ------------------------------------------------------------------ */
+.more-projects {
+    position: fixed;
+    top: 8px;
+    right: 16px;
+    z-index: 200;               /* above panels, phone and dropdown */
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 40px;
+    padding: 0 6px 0 14px;
+
+    background: rgba(78, 78, 78, 0.027);
+    border-radius: 8px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.more-projects span {
+    color: rgba(78, 78, 78, 0.8);
+    font-size: 1em;
+}
+
+.more-projects img {
+    --logo-w: 30px;
+    width: 30px;
+    height: 35px;
+    object-fit: cover;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.more-projects:hover {
+    background: #666699;
+}
+
+.more-projects:hover span {
+    color: white;
+}
+
+/* ------------------------------------------------------------------ */
+/* Phone ui, based on https://codepen.io/mustafaberatt/pen/QeLYpV?anon=true&view=pen                                                               */
+/* ------------------------------------------------------------------ */
+.cellphone {
+    width: var(--width);
+    height: auto;
+
+    /* centered when it fits, starts at the top/left and scrolls when it doesn't. */
+    position: relative;
+    margin: auto;
+    flex-shrink: 0;
+
+    /* zoom also shrinks the layout box, unlike transform: scale() apparently */
+    zoom: var(--phone-scale);
+
+    border: 12px solid var(--black);
+    border-radius: 25px;
+
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.cellphone-top {
+    height: 65%;
+    border: 5px solid #1a228f;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.cellphone-top-hear {
+    background-color: var(--white);
+    width: 30%;
+    height: 12px;
+    border: 2px solid var(--black);
+    border-radius: 20px;
+
+    margin: 20px auto;
+}
+
+.cellphone-top-screen {
+    background-color: var(--black);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 540px;
+    height: 540px;
+
+    flex-shrink: 0;
+    border: 15px solid rgb(41, 41, 44);
+}
+
+.cellphone-top-buttons {
+    width: 100%;
+    height: 150px;
+    flex-shrink: 0;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    padding: 10px 30px;
+}
+
+.cellphone-top-buttons-line1,
+.cellphone-top-buttons-line3 {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr 1fr;
+    justify-items: center;
+    align-items: center;
+    width: 100%;
+}
+
+.cellphone-top-buttons-left-top,
+.cellphone-top-buttons-left-bottom {
+    grid-column: 1;
+}
+
+.cellphone-top-buttons-right-top,
+.cellphone-top-buttons-right-bottom {
+    grid-column: 3;
+}
+
+.cellphone-top-buttons-left-top,
+.cellphone-top-buttons-right-top {
+    position: relative;
+    margin-top: 10px;
+    width: 70px;
+    height: 20px;
+    border-radius: 999px;
+    background: #ffffff;
+    border: 3px solid #111;
+    cursor: pointer;
+}
+
+.cellphone-top-buttons-left-top::after,
+.cellphone-top-buttons-right-top::after {
+    content: '';
+    position: absolute;
+    left: 15%;
+    right: 15%;
+    top: 50%;
+    height: 2px;
+    background: #1a228f;
+    transform: translateY(-50%);
+}
+
+.cellphone-top-buttons-left-bottom,
+.cellphone-top-buttons-right-bottom {
+    width: 100px;
+    height: 55px;
+}
+
+
+.cellphone-top-buttons img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+
+.cellphone-bottom {
+    background-color: var(--black);
+    padding: 25px 20px 15px;
+    flex: 1;
+}
+
+.cellphone-bottom-line1,
+.cellphone-bottom-line2,
+.cellphone-bottom-line3,
+.cellphone-bottom-line4 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+
+    margin-bottom: 10px;
+    border: none;
+}
+
+.cellphone-bottom-buttons {
+    min-height: 65px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border: 2px solid var(--white);
+    background-color: var(--black);
+    color: var(--white);
+
+    margin: 0;
+    cursor: pointer;
+
+    font-size: 22px;
+}
+
+.cellphone-bottom-numbers {
+    margin-right: 8px;
+    font-size: 24px;
+}
+
+/* add spacing when letters appear before numbers (cool detail from nokia phones) */
+.cellphone-bottom-letters:has(+ .cellphone-bottom-numbers) {
+    margin-right: 8px;
+}
+
+.cellphone-bottom-letters {
+    font-size: 14px;
+}
+
+.cursor{
+  cursor: pointer;
+}
+
+/* ------------------------------------------------------------------ */
+/* page background + neural-network panels either side of phone */
+/* ------------------------------------------------------------------ */
+html,
+body {
+    height: 100%;
+    overflow: auto;
+    background: #ffffff;
+}
+
+body {
+    display: flex;
+    --top-space: 56px;
+    --panel-h: min(
+        var(--panel-height, min(88vh, 960px)),
+        calc(100vh - 2 * (var(--top-space) + var(--controls-height) + var(--controls-gap)))
+    );  
+}
+
+/* no panel clicks until a game has started */
+body.title-screen .nn-panel {
+    pointer-events: none;
+}
+
+/* phone is var(--width) * scale wide and centred, so each panel fills the space between the window edge and the phone edge. */
+.nn-panel {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    /* snake.js sets --panel-height to 94% of the phone's on-screen height */
+    height: var(--panel-h);
+
+    /* if color is changed, need to update COLOR_NODE_BACKING in nn_viz.js to match. */
+    background: rgba(78, 78, 78, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.nn-left, .nn-control-left {
+    left: 16px;
+    right: calc(50% + (var(--width) / 2) * var(--phone-scale) + 16px);
+}
+
+.nn-right, .nn-control-right {
+    right: 16px;
+    left: calc(50% + (var(--width) / 2) * var(--phone-scale) + 16px);
+}
+
+.nn-panel canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+}
+
+/* control islands (sliders, toggles, dropdown) sit just under or above the panels */
+.nn-control {
+    position: absolute;
+    top: calc(50% + var(--panel-h) / 2 + var(--controls-gap));
+    height: var(--controls-height);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 14px;
+    background: rgba(78, 78, 78, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+}
+
+.nn-control label,
+.nn-control-readout {
+    white-space: nowrap;
+}
+
+.nn-control-readout {
+    min-width: 44px;
+    text-align: right;
+    opacity: 0.72;
+}
+
+.nn-control input[type="range"] {
+    flex: 1;
+    min-width: 40px;
+    accent-color: #f7c8d6;
+    cursor: pointer;
+}
+
+.nn-control-right input[type="range"] {
+    accent-color: rgb(156, 201, 240);
+}
+
+/* island above the left panel = same width as the panel */
+.nn-control-variant {
+    top: calc(50% - var(--panel-h) / 2 - var(--controls-gap) - var(--controls-height));
+}
+
+/* two half-width islands above the right panel */
+.nn-control-pair {
+    position: absolute;
+    top: calc(50% - var(--panel-h) / 2 - var(--controls-gap) - var(--controls-height));
+    height: var(--controls-height);
+    display: flex;
+    align-items: center;
+    gap: var(--controls-gap);
+    /* left and right come from .nn-control-right, the same values as .nn-right */
+}
+.nn-control-pair .nn-control {
+    position: static;
+    flex: 1 1 0;
+    min-width: 0;
+    height: var(--controls-height);
+    margin: 0;
+    padding: 0 12px;
+    justify-content: space-between;
+}
+
+@media (min-width: 901px) {
+    .nn-control-pair {
+        top: auto;
+        bottom: calc(50% + var(--panel-h) / 2 + var(--controls-gap));
+        height: auto;
+        min-height: var(--controls-height);
+        align-items: stretch;
+    }
+
+    .nn-control-pair .nn-control {
+        height: auto;
+        min-height: var(--controls-height);
+        padding: 4px 12px;
+    }
+
+    .nn-control-pair .nn-control label {
+        white-space: normal;
+        min-width: 0;
+        line-height: 1.15;
+    }
+}
+
+/* toggle switchs (hunger, progressive human speed) */
+.switch {
+    appearance: none;
+    -webkit-appearance: none;
+    position: relative;
+    flex-shrink: 0;
+    width: 34px;
+    height: 18px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.25);
+    cursor: pointer;
+    transition: background 0.15s;
+}
+.switch::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #fff;
+    transition: transform 0.15s;
+}
+.switch:checked { background: rgb(156, 201, 240); }
+.switch:checked::after { transform: translateX(16px); }
+
+/* ------------------------------------------------------------------ */
+/* agent dropdown (button + popup table with mean / median / win rate) */
+/* ------------------------------------------------------------------ */
+.agent-selector { position: relative; flex: 1; min-width: 0; }
+
+.agent-trigger {
+    position: relative;
+    width: 100%;
+    height: 26px;
+    padding: 0 24px 0 8px;
+    text-align: left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    background: rgba(40, 40, 40, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    cursor: pointer;
+}
+.agent-trigger::after {
+    content: "\25BE";
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.agent-dropdown {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    z-index: 100;
+    width: max-content;
+    min-width: 100%;
+    max-width: min(520px, calc(100vw - 32px));
+    padding: 6px;
+    background: #222;
+    border: 1px solid #555;
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+.agent-dropdown.hidden { display: none; }
+
+.agent-header,
+.agent-option {
+    display: grid;
+    grid-template-columns: minmax(150px, 2.5fr) repeat(3, minmax(48px, 0.8fr)) minmax(80px, 1fr);
+    align-items: center;
+    gap: 8px;
+}
+.agent-header {
+    padding: 4px 8px 6px;
+    margin-bottom: 4px;
+    border-bottom: 1px solid #444;
+    font-size: 0.8rem;
+    opacity: 0.65;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+}
+.agent-option {
+    padding: 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    letter-spacing: -0.03em;
+}
+
+.agent-header span:not(:first-child),
+.agent-option span:not(:first-child) {
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+.agent-option span:first-child { text-align: left; font-weight: bold; }
+.agent-header span:last-child,
+.agent-option span:last-child { white-space: pre-line; line-height: 1.3; }
+.agent-option span:last-child { font-size: 11px; opacity: 0.75;}
+.agent-option:hover,
+.agent-option:focus-visible,
+.agent-option.selected { background: #444; outline: none;}
+.agent-option.disabled { opacity: 0.4; cursor: not-allowed; }
+.agent-option small {
+    display: block;
+    margin-top: 2px;
+    font-size: 10px;
+    font-weight: 400;
+    line-height: 1.3;
+    opacity: 0.65;
+}

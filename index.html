@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snake</title>
+    <link rel="icon" type="image/x-icon" href="src/snecko.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./src/css/snake.css">
+    <link rel="stylesheet" href="./src/css/mobile.css">
+</head>
+<body class="title-screen">
+
+<a class="more-projects" href="https://rosmaru.github.io/">
+  <span>more projects</span>
+  <img src="src/anjing_laut.svg" alt="">
+</a>
+
+<!-- LEFT: actor network -->
+<div class="nn-control nn-control-left nn-control-variant">
+  <label for="agent-variant">Agent</label>
+  <div class="agent-selector" id="agent-selector">
+    <button type="button" class="agent-trigger" id="agent-variant"
+            aria-haspopup="listbox" aria-expanded="false"></button>
+    <div class="agent-dropdown hidden" id="agent-dropdown">
+      <div class="agent-header"><span>Agent</span><span>Mean</span><span>Median</span><span>Win rate</span><span></span></div>
+      <div class="agent-comparison" id="agent-list" role="listbox"></div>
+    </div>
+  </div>
+</div>
+
+  <div class="nn-panel nn-left"><canvas id="actor-viz"></canvas></div>
+    <div class="nn-control nn-control-left">
+      <label for="agent-speed">Agent speed</label>
+      <input type="range" id="agent-speed" min="0" max="100" step="1" value="0">
+      <span class="nn-control-readout" id="agent-speed-readout">20 ms</span>
+    </div>
+  <div class="cellphone">
+    <!-- CELL PHONE TOP -->
+    <div class="cellphone-top">
+      <div class="cellphone-top-hear"></div>
+
+      <div class="cellphone-top-screen"><canvas id="snakegame" width="500" height="500"></canvas></div>
+
+      <div class="cellphone-top-buttons">
+        <div class="cellphone-top-buttons-line1">
+          <div class="cellphone-top-buttons-left-top cellphone-top-buttons-line cursor"></div>
+          <div class="cellphone-top-buttons-right-top cellphone-top-buttons-line cursor"></div>
+          <!--old buttons: <img src="https://img.icons8.com/small/32/000000/back.png"><img src="https://img.icons8.com/ios-glyphs/32/000000/forward.png">-->
+        </div>
+    
+        <div class="cellphone-top-buttons-line3">
+          <div class="cellphone-top-buttons-left-bottom cursor"><img src="https://img.icons8.com/small/64/000000/phone-disconnected.png"></div>
+          <div class="cellphone-top-buttons-right-bottom cursor"><img src="https://img.icons8.com/ios/100/000000/missed-call.png"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CELL PHONE BOTTOM  -->
+    <div class="cellphone-bottom">
+
+      <div class="cellphone-bottom-line1">
+        <div class="cellphone-bottom-buttons">
+          <div class="cellphone-bottom-numbers">1</div>
+          <div class="cellphone-bottom-letters">%</div>
+        </div>
+        <div class="cellphone-bottom-buttons" data-direction="UP">
+          <div class="cellphone-bottom-numbers">2</div>
+          <div class="cellphone-bottom-letters">abc</div>
+        </div>
+        <div class="cellphone-bottom-buttons">
+          <div class="cellphone-bottom-letters">def</div>
+          <div class="cellphone-bottom-numbers">3</div>
+        </div>
+      </div>
+
+      <div class="cellphone-bottom-line2">
+        <div class="cellphone-bottom-buttons" data-direction="LEFT">
+          <div class="cellphone-bottom-numbers">4</div>
+          <div class="cellphone-bottom-letters"> ghi</div>
+        </div>
+        <div class="cellphone-bottom-buttons">
+          <div class="cellphone-bottom-numbers">5</div>
+          <div class="cellphone-bottom-letters">&nbsp;jkl</div>
+        </div>
+        <div class="cellphone-bottom-buttons" data-direction="RIGHT">
+          <div class="cellphone-bottom-letters">mno</div>
+          <div class="cellphone-bottom-numbers">6</div>
+        </div>
+      </div>
+
+      <div class="cellphone-bottom-line3">
+        <div class="cellphone-bottom-buttons">
+          <div class="cellphone-bottom-numbers">7</div>
+          <div class="cellphone-bottom-letters">pqrs</div>
+        </div>
+        <div class="cellphone-bottom-buttons" data-direction="DOWN">
+          <div class="cellphone-bottom-numbers">8</div>
+          <div class="cellphone-bottom-letters">tuv</div>
+        </div>
+        <div class="cellphone-bottom-buttons">
+          <div class="cellphone-bottom-letters">wxyz</div>
+          <div class="cellphone-bottom-numbers">9</div>
+        </div>
+      </div>
+
+      <div class="cellphone-bottom-line4">
+        <div class="cellphone-bottom-buttons">
+          <div class="cellphone-bottom-numbers">*</div>
+          <div class="cellphone-bottom-letters">+</div>
+        </div>
+        <div class="cellphone-bottom-buttons">
+          <div class="cellphone-bottom-numbers">0</div>
+          <div class="cellphone-bottom-letters">_</div>
+        </div>
+        <div class="cellphone-bottom-buttons">
+          <div class="cellphone-bottom-numbers">#</div>
+          <div class="cellphone-bottom-letters">?</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- RIGHT: critic network -->
+  <div class="nn-control-pair nn-control-right">
+    <div class="nn-control" title="End the run when the starvation countdown reaches 0. &#10;Calculated as min(1,steps since last apple/(100 + 4 x snake length))">
+      <label for="enforce-hunger">Toggle Hunger</label>
+      <input type="checkbox" class="switch" id="enforce-hunger" checked>
+    </div>
+    <div class="nn-control" title="Human speed increases by ≈0.91% with every apple. &#10;Toggle on and off or drag slider to set starting speed.">
+      <label for="human-speedup">Progressive Human Speed</label>
+      <input type="checkbox" class="switch" id="human-speedup" checked>
+    </div>
+  </div>
+  <div class="nn-panel nn-right"><canvas id="critic-viz"></canvas></div>
+  <div class="nn-control nn-control-right">
+    <label for="player-speed">Human speed</label>
+    <input type="range" id="player-speed" min="0" max="100" step="1" value="0">
+    <span class="nn-control-readout" id="player-speed-readout">100 ms</span>
+  </div>
+
+  <!-- Order matters: weights -> env -> nn -> viz -> game -->
+  <script src="src/agent_weights_PPO_mask_bfs.js"></script>
+  <script src="src/agent_weights_PPO_mask.js"></script>
+  <script src="src/agent_weights_PPO_only.js"></script>
+  <script src="snake_env.js"></script>
+  <script src="nn.js"></script>
+  <script src="tail_safety.js"></script>
+  <script src="nn_viz.js"></script>
+  <script src="mobile.js"></script>
+  <script src="snake.js"></script>
+
+    
+  </div>
+</div>
+</body>
+</html>
